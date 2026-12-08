@@ -28,7 +28,9 @@ kotlin {
 
     android {
         namespace = "com.mocoding.pokedex"
-        compileSdk = Configuration.compileSdk
+        compileSdk {
+            version = release(Configuration.compileSdkMajor) { minorApiLevel = Configuration.compileSdkMinor }
+        }
         minSdk = Configuration.minSdk
         compilerOptions {
             jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
@@ -160,7 +162,8 @@ sqldelight {
 }
 
 object Configuration {
-    const val compileSdk = 37
+    const val compileSdkMajor = 37
+    const val compileSdkMinor = 2
     const val targetSdk = 37
     const val minSdk = 24
     const val majorVersion = 1
