@@ -1,4 +1,3 @@
-import Configuration.compileSdkMajor
 
 plugins {
     id("com.android.application")
@@ -31,7 +30,7 @@ dependencies {
 android {
     namespace = "com.mocoding.pokedex.android"
     compileSdk {
-        version = release(compileSdkMajor) { minorApiLevel = compileSdkMinor }
+        version = release(Configuration.compileSdkMajor) { minorApiLevel = Configuration.compileSdkMinor }
     }
     defaultConfig {
         applicationId = "com.mocoding.pokedex.android"
@@ -62,7 +61,7 @@ android {
 
 object Configuration {
     const val compileSdkMajor = 37
-    const val compileSdkMinor = 1
+    const val compileSdkMinor = 2
     const val targetSdk = 37
     const val minSdk = 24
     const val majorVersion = 1
